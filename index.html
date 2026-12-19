@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="الموقع الرسمي للمستشار أدهم الشرقي. خبرة قانونية وحضور قوي ودفاع عن الحق.">
+  <meta name="theme-color" content="#090806">
+  <title>المستشار / أدهم الشرقي | ADHAM ELSHARKY</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="topline">
+    <div class="official"><span class="shield">♢</span> الموقع الرسمي</div>
+    <div class="brand"><b>ADHAM ELSHARKY</b><span>المستشار / أدهم الشرقي</span></div>
+    <div class="motto">أحقق .. قبل كل شيء</div>
+  </div>
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    <a class="active" href="#home">⌂ <span>الرئيسية</span></a>
+    <a href="#procedures">▤ <span>الإجراءات الرسمية</span></a>
+    <a href="#gallery">▧ <span>الصور</span></a>
+    <a href="#about">♟ <span>من نحن</span></a>
+    <a href="#contact">✉ <span>تواصل معنا</span></a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="portrait-wrap"><img src="assets/portrait.jpg" alt="المستشار أدهم الشرقي"></div>
+  <div class="hero-copy">
+    <div class="eyebrow">الموقع الشخصي الرسمي</div>
+    <h1>المستشار / أدهم الشرقي</h1>
+    <h2>ADHAM ELSHARKY</h2>
+    <div class="rule"></div>
+    <p>خبرة قانونية .. حضور قوي .. دفاع عن الحق</p>
+  </div>
+  <div class="eagle-panel" aria-label="رمز القانون والعدالة">
+    <div class="columns">❖</div><div class="eagle">♜</div><small>القانون والعدالة</small>
+  </div>
+</section>
+
+<section class="quick-links" aria-label="أقسام الموقع">
+  <a class="tile" href="#home"><div class="tile-art books">▤</div><h3>الرئيسية</h3><p>مرحباً بكم في موقعي الرسمي</p><span>اضغط هنا ‹</span></a>
+  <a class="tile" href="#procedures"><div class="tile-art papers">▧</div><h3>الإجراءات الرسمية</h3><p>ملفات ووثائق وإيضاحات</p><span>اضغط هنا ‹</span></a>
+  <a class="tile" href="#gallery"><div class="tile-art camera">◉</div><h3>الصور</h3><p>معرض الصور والمنشورات</p><span>اضغط هنا ‹</span></a>
+  <a class="tile" href="#about"><div class="tile-art team">♟</div><h3>من نحن</h3><p>تعرف على شخصيتنا المهنية</p><span>اضغط هنا ‹</span></a>
+  <a class="tile" href="#contact"><div class="tile-art mail">✉</div><h3>تواصل معنا</h3><p>للتواصل والاستفسار</p><span>اضغط هنا ‹</span></a>
+</section>
+
+<section class="content-section" id="procedures">
+  <div class="section-heading"><span>01</span><div><h2>الإجراءات الرسمية</h2><p>ملفات ووثائق وإيضاحات منشورة</p></div></div>
+  <div class="cards" id="procedure-list"><article class="empty">جارٍ تحميل الإجراءات...</article></div>
+</section>
+
+<section class="content-section" id="gallery">
+  <div class="section-heading"><span>02</span><div><h2>معرض الصور</h2><p>الصور والمنشورات</p></div></div>
+  <div class="gallery-grid" id="gallery-list"><div class="empty">جارٍ تحميل الصور...</div></div>
+</section>
+
+<section class="content-section about" id="about">
+  <div class="section-heading"><span>03</span><div><h2>من نحن</h2><p>نبذة مهنية</p></div></div>
+  <p>المستشار / أدهم الشرقي — محتوى قانوني ومهني، واهتمام بالقضايا والإجراءات القانونية والدفاع عن الحقوق.</p>
+</section>
+
+<section class="contact" id="contact">
+  <div><span class="eyebrow">ابقَ على تواصل</span><h2>تواصل معنا</h2><p>للتواصل والاستفسار المباشر</p></div>
+  <a class="phone" href="https://wa.me/201121112218" target="_blank" rel="noopener">واتساب · 01121112218</a>
+</section>
+</main>
+
+<footer>
+  <div class="social"><span>تابعني على مواقع التواصل الاجتماعي</span><i>▶</i><i>f</i><i>♪</i><i>◎</i></div>
+  <div class="footer-brand"><b>ADHAM ELSHARKY</b><span>المستشار / أدهم الشرقي</span></div>
+  <div class="footer-contact">للتواصل مباشرة<br><strong>01121112218</strong></div>
+  <small>© <span id="year"></span> جميع الحقوق محفوظة - المستشار / أدهم الشرقي | تصميم وتطوير خاص</small>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
