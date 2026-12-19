@@ -1,0 +1,9 @@
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./supabase-config.js";
+const ready=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&SUPABASE_ANON_KEY&&!SUPABASE_ANON_KEY.includes("PASTE_");
+const $=id=>document.getElementById(id), safe=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+if(ready){const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+async function procedures(){const root=$("procedure-list");const {data,error}=await sb.from("procedures").select("*").order("event_date",{ascending:false,nullsFirst:false}).order("created_at",{ascending:false});if(error){root.textContent="تعذر تحميل الإجراءات حالياً.";return}root.innerHTML="";if(!data.length){root.innerHTML='<article class="empty">لا توجد إجراءات منشورة حالياً.</article>';return}for(const p of data){const el=document.createElement("article");el.className="procedure-card";el.innerHTML=`<h3>${safe(p.title)}</h3><small>${safe(p.event_date||"")}</small><p>${safe(p.description)}</p><div class="gallery-grid">${(p.image_urls||[]).map(u=>`<img src="${safe(u)}" alt="صورة الإجراء">`).join("")}</div>`;root.append(el)}}
+async function gallery(){const root=$("gallery-list");const {data,error}=await sb.from("gallery_images").select("*").order("created_at",{ascending:false});if(error){root.textContent="تعذر تحميل الصور حالياً.";return}root.innerHTML="";if(!data.length){root.innerHTML='<div class="empty">سيتم إضافة الصور قريباً.</div>';return}for(const g of data){const im=document.createElement("img");im.src=g.image_url;im.alt="صورة من المعرض";root.append(im)}}
+procedures();gallery();
+}else{$("procedure-list").innerHTML='<article class="empty">الموقع قيد الإعداد. سيتم عرض الإجراءات بعد ربط قاعدة البيانات.</article>';$("gallery-list").innerHTML='<div class="empty">معرض الصور قيد الإعداد.</div>'}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090806"><title>إدارة الموقع | أدهم الشرقي</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="topline"><div class="official">لوحة الإدارة</div><div class="brand"><b>ADHAM ELSHARKY</b><span>إدارة الموقع الرسمي</span></div><div class="motto"><a href="index.html" style="color:inherit">عرض الموقع ↗</a></div></div></header>
+<main class="content-section">
+  <section class="admin-box" id="login-panel">
+    <h2>تسجيل دخول الإدارة</h2><p>استخدم حساب الإدارة الذي ستنشئه في Supabase.</p>
+    <label>البريد الإلكتروني<input id="email" type="email" autocomplete="username" placeholder="admin@example.com"></label>
+    <label>كلمة المرور<input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور"></label>
+    <button class="gold-btn" id="login">تسجيل الدخول</button><p id="login-msg" role="status"></p>
+  </section>
+  <section id="dashboard" hidden>
+    <div class="section-heading"><span>⚙</span><div><h2>لوحة التحكم</h2><p id="whoami"></p></div><button class="gold-btn" id="logout">تسجيل الخروج</button></div>
+    <div class="admin-box" style="margin-bottom:20px">
+      <h2 id="form-heading">إضافة إجراء رسمي</h2>
+      <input id="edit-id" type="hidden">
+      <label>عنوان الإجراء<input id="p-title" maxlength="180" placeholder="عنوان الإجراء"></label>
+      <label>تاريخ الإجراء الأصلي<input id="p-date" type="date"></label>
+      <label>الشرح والتفاصيل<textarea id="p-desc" rows="5" placeholder="اكتب تفاصيل الإجراء"></textarea></label>
+      <label>صور الإجراء (يمكن اختيار أكثر من صورة)<input id="p-files" type="file" accept="image/*" multiple></label>
+      <p class="warning">عند تعديل إجراء ورفع صور جديدة، تُضاف الصور إلى صوره الحالية. لحذف صورة بعينها استخدم زر حذف الصورة في قائمة الإجراءات.</p>
+      <button class="gold-btn" id="save-procedure">حفظ الإجراء</button> <button class="gold-btn" id="cancel-edit" style="display:none">إلغاء التعديل</button>
+      <p id="procedure-msg" role="status"></p>
+    </div>
+    <div class="admin-box" style="margin-bottom:20px">
+      <h2>إضافة صور للمعرض</h2>
+      <label>اختيار الصور<input id="g-files" type="file" accept="image/*" multiple></label>
+      <button class="gold-btn" id="upload-gallery">رفع الصور</button><p id="gallery-msg" role="status"></p>
+    </div>
+    <div class="admin-box"><h2>الإجراءات المنشورة</h2><div id="admin-procedures" class="cards"></div></div>
+    <div class="admin-box" style="margin-top:20px"><h2>صور المعرض</h2><div id="admin-gallery" class="gallery-grid"></div></div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body></html>
